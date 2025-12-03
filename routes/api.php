@@ -28,3 +28,14 @@ Route::middleware('auth:sanctum')->group(function () {
         });
     });
 });
+
+// Admin Category Routes
+Route::middleware(['auth:sanctum', 'admin'])->group(function () {
+    Route::post('/admin/category', [AdminController::class, 'store_category']);
+    Route::post('/admin/category/{id}', [AdminController::class, 'update_category']);
+    Route::delete('/admin/category/{id}', [AdminController::class, 'destroy_category']);
+    Route::get('/admin/categories', [AdminController::class, 'index_category']);
+});
+Route::get('/categories', function () {
+    return \App\Models\Category::all();
+});

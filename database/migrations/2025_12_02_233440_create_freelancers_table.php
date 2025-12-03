@@ -14,12 +14,12 @@ return new class extends Migration
         Schema::create('freelancers', function (Blueprint $table) {
             $table->id();
             $table->foreignId('user_id')->constrained()->cascadeOnDelete();
-            $table->string('service_type')->nullable();
-            $table->integer('years_of_experience')->nullable();
-            $table->text('about_you')->nullable();
-            $table->string('profile_photo')->nullable();
-            $table->string('id_card')->nullable();
-            $table->string('professional_license')->nullable();
+            $table->foreignId('category_id')->constrained('categories');
+            $table->integer('years_of_experience');
+            $table->text('about_you');
+            $table->string('profile_photo');
+            $table->string('id_card');
+            $table->string('professional_license');
             $table->timestamps();
         });
     }

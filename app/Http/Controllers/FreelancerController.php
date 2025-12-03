@@ -24,7 +24,7 @@ class FreelancerController extends Controller
             'status' => 'pending'
         ]);
 
-        $data = $request->only(['service_type','years_of_experience','about_you']);
+        $data = $request->only(['category_id','years_of_experience','about_you']);
 
         // handle files
         if ($request->hasFile('profile_photo')) {

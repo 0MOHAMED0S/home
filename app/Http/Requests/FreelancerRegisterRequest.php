@@ -26,7 +26,7 @@ class FreelancerRegisterRequest extends FormRequest
             'phone' => 'required|string|max:25',
             'email' => 'required|email|unique:users,email',
             'password' => 'required|string|min:8|confirmed',
-            'service_type' => 'required|string|max:255',
+            'category_id'=> 'required|exists:categories,id',
             'years_of_experience' => 'required|integer|min:0',
             'about_you' => 'required|string',
             'profile_photo' => 'required|image|max:5120',

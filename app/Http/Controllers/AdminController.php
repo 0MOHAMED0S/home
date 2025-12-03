@@ -3,7 +3,9 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\LoginRequest;
+use App\Models\Category;
 use App\Models\User;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
 
 class AdminController extends Controller
@@ -54,5 +56,63 @@ class AdminController extends Controller
         $user->save();
 
         return response()->json(['message' => 'Freelancer rejected', 'user' => $user]);
+    }
+
+    public function store_category(Request $request)
+    {
+        $request->validate([
+            'name'  => 'required|string|max:255',
+            'image' => 'required|image|mimes:png,jpg,jpeg'
+        ]);
+
+        $path = null;
+        if ($request->hasFile('image')) {
+            $path = $request->file('image')->store('categories', 'public');
+        }
+
+        $category = Category::create([
+            'name'  => $request->name,
+            'image' => $path
+        ]);
+
+        return response()->json(['status' => true, 'category' => $category]);
+    }
+public function update_category(Request $request, $id)
+{
+    $request->validate([
+        'name'  => 'required|string|max:255',
+        'image' => 'nullable|image|mimes:png,jpg,jpeg'
+    ]);
+
+    $category = Category::find($id);
+
+    if (!$category) {
+        return response()->json([
+            'status'  => false,
+            'message' => 'Category not found.'
+        ], 404);
+    }
+
+    if ($request->hasFile('image')) {
+        $category->image = $request->file('image')->store('categories', 'public');
+    }
+
+    $category->name = $request->name;
+    $category->save();
+
+    return response()->json([
+        'status'   => true,
+        'category' => $category
+    ]);
+}
+
+    public function destroy_category($id)
+    {
+        Category::findOrFail($id)->delete();
+        return response()->json(['status' => true, 'message' => 'Category deleted successfully']);
+    }
+    public function index_category()
+    {
+        return response()->json(Category::all());
     }
 }
